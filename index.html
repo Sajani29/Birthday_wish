@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Surprise 💖</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Poppins,sans-serif;}
+body{
+background:#0b0014;
+overflow-x:hidden;
+color:white;
+}
+
+.bg{
+position:fixed;
+width:100%;height:100%;
+background:radial-gradient(circle at top,#ff4d6d,#6a00f4,#0b0014);
+z-index:-1;
+overflow:hidden;
+}
+.ball{
+position:absolute;
+border-radius:50%;
+opacity:0.25;
+animation:floatUp linear infinite;
+background:white;
+}
+@keyframes floatUp{
+0%{transform:translateY(100vh) scale(0);}
+100%{transform:translateY(-10vh) scale(1.2);}
+}
+
+.page{
+display:none;
+height:100vh;
+width:100vw;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:20px;
+}
+.active{display:flex;}
+
+.card{
+background:rgba(255,255,255,0.08);
+backdrop-filter:blur(20px);
+border:1px solid rgba(255,255,255,0.15);
+padding:40px;
+border-radius:30px;
+max-width:900px;
+width:90%;
+box-shadow:0 20px 60px rgba(0,0,0,0.5);
+animation:pop 1s ease;
+}
+@keyframes pop{
+from{transform:scale(0.9);opacity:0;}
+to{transform:scale(1);opacity:1;}
+}
+
+/* CENTER HERO CONTENT */
+.hero{
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+gap:20px;
+}
+
+h1{font-size:3rem;margin-bottom:10px;}
+p{opacity:0.8;margin-bottom:20px;}
+
+input{
+padding:15px;
+border-radius:30px;
+border:none;
+width:250px;
+text-align:center;
+font-size:16px;
+}
+
+button{
+margin-top:15px;
+padding:12px 30px;
+border:none;
+border-radius:30px;
+background:linear-gradient(90deg,#ff4d6d,#ff85a1);
+color:white;
+font-weight:600;
+cursor:pointer;
+transition:0.3s;
+}
+button:hover{transform:scale(1.05);}
+
+/* HEART ANIMATION */
+.heartAnim{
+font-size:110px;
+animation:beat 1s infinite;
+filter:drop-shadow(0 0 20px #ff4d6d);
+}
+@keyframes beat{
+0%,100%{transform:scale(1);}50%{transform:scale(1.25);}
+}
+
+.gallery{
+display:grid;
+grid-template-columns:repeat(5,1fr);
+gap:10px;
+margin-top:20px;
+}
+.gallery img{
+width:100%;
+height:120px;
+object-fit:cover;
+border-radius:15px;
+transition:0.3s;
+}
+.gallery img:hover{transform:scale(1.1);}
+
+.heart{
+font-size:120px;
+cursor:pointer;
+animation:beat 1s infinite;
+}
+
+#msg{display:none;margin-top:20px;font-size:1.3rem;}
+
+</style>
+</head>
+<body>
+
+<div class="bg" id="bg"></div>
+
+<!-- PAGE 1 -->
+<div class="page active" id="p1">
+<div class="card hero">
+<h1>Happy birthday mge sudu... 🎂</h1>
+<p>Enter our love code to unlock memories 💖</p>
+
+<input type="password" id="code" placeholder="Anniversary date(y.m.d)">
+<button onclick="check()">Unlock</button>
+
+<!-- REPLACED HAT IMAGE WITH HEART ANIMATION -->
+<div class="heartAnim">❤️</div>
+
+</div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="p2">
+<div class="card">
+<h1>Our Memories 📸</h1>
+<p>Every moment we lived together 💕</p>
+<div class="gallery">
+<img src="assets/images/img1.jpeg"><img src="assets/images/img10.jpeg"><img src="assets/images/img2.jpeg"><img src="assets/images/img3.jpeg"><img src="assets/images/img4.jpeg">
+<img src="assets/images/img5.jpeg"><img src="assets/images/img6.jpeg"><img src="assets/images/img7.jpeg"><img src="assets/images/img8.jpeg"><img src="assets/images/img9.jpeg">
+</div>
+<button onclick="next()">Something is there..</button>
+</div>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="p3">
+<div class="card">
+<h1>Touch My Heart ❤️</h1>
+<div class="heart" onclick="play()">❤️</div>
+<audio id="audio" src="assets/audios/audio.mp3.mp3"></audio>
+<div id="msg">Happy Birthday My Love 🎉💖....<br>Never leave from me.. I love your breath even..and your happines is my life...stay safe and happy... love you forever...<br> </div>
+</div>
+</div>
+
+<script>
+function check(){
+if(document.getElementById('code').value==='2024.01.01'){
+show('p2');
+}else alert('Wrong code ❤️');
+}
+function next(){show('p3');}
+function show(id){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+}
+function play(){
+document.getElementById('audio').play();
+document.getElementById('msg').style.display='block';
+}
+
+for(let i=0;i<25;i++){
+let d=document.createElement('div');
+d.className='ball';
+d.style.width=d.style.height=Math.random()*20+10+'px';
+d.style.left=Math.random()*100+'vw';
+d.style.animationDuration=(5+Math.random()*5)+'s';
+document.getElementById('bg').appendChild(d);
+}
+</script>
+</body>
+</html>
